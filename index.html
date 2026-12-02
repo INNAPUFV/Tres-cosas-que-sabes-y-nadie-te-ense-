@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tres cosas que sabes y nadie te enseñó (Copy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Crimson+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+
+/* ===== Tema UFV (misma línea gráfica que el resto de actividades) ===== */
+:root{
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-body:"Crimson Text",Georgia,"Times New Roman",serif;
+  --ink:#001A33; --muted:#44586C; --line:#CACACA; --soft:#F1F6FF;
+  --brand:#003865; --brand-2:#649EFF; --accent:#FF5D74; --accent-2:#C03656;
+  --c1:#C03656; --c1-bg:#FFE9EC; --c1-mid:#FFD0D7;
+  --c2:#003865; --c2-bg:#E4ECF4; --c2-mid:#C9D9E8;
+  --c3:#1F5FBF; --c3-bg:#E8F0FF; --c3-mid:#CFE0FF;
+  --h1:#E8F0FF; --h2:#CFE0FF; --h3:#9DC1FF; --h4:#649EFF;
+  --or:#C03656; --or-dark:#C03656;
+  --ok:#1F6B3A; --ok-bg:#E8F5EA; --ko:#B42318; --ko-bg:#FDECEA;
+  --focus:#649EFF; --radius:16px;
+  --shadow:0 1px 2px rgba(0,26,51,.06),0 18px 40px -18px rgba(0,26,51,.28);
+  color-scheme:light;
+}
+html,body{background:#fff}
+body{font-family:var(--font-body);font-size:18px;line-height:1.55;padding:24px 16px 48px;color:var(--ink)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px}
+.shell{max-width:1040px;margin-inline:auto;display:flex;flex-direction:column;gap:20px}
+.hdr{display:block}
+.eyebrow{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.hdr h1{margin:0;font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,1.2rem + 2.4vw,2.4rem);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.kicker{margin:8px 0 0;font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+.sub{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.card-shell{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,3.2vw,30px)}
+.card-shell .wrap{max-width:none}
+.intro{font-size:1rem;color:var(--muted)}
+.btn,.nbtn,.step{font-weight:700}
+.btn{border-radius:13px;min-height:44px;padding:0 20px;background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 22px -12px var(--brand);transition:transform .18s,background .18s}
+.btn:hover:not([disabled]){transform:translateY(-2px);background:var(--ink);border-color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.ghost:hover:not([disabled]){border-color:var(--brand-2);background:#fff}
+.nbtn{border-radius:11px}
+.step{border-radius:12px}
+.step[aria-current="step"],.tramo.lit{background:var(--soft)}
+.step[aria-current="step"]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.step[aria-current="step"] .n,.dot.cur{background:var(--brand);color:#fff}
+.cell.cur rect{stroke:var(--brand)}
+.panel,.feedback,.closing,.figwrap,.pool,.zone,.rec,.trio button,.cell,.thead,.mhead,.card,.tramo{border-radius:14px}
+.panel,.feedback,.closing{box-shadow:none}
+.panel h2,.feedback h3,.closing h3,.zone-head b,.mhead b,.rec b,.thead span:first-child{font-family:var(--font-display)}
+.panel h2{font-size:clamp(1.25rem,1.05rem + .9vw,1.55rem);line-height:1.2}
+.card{font-size:1rem;line-height:1.35;border-radius:12px}
+.pool,.panel.empty{background:var(--soft)}
+.off{background:var(--soft);border-left-color:var(--accent-2)}
+.chip,.rtag,.pool-label,.corner{letter-spacing:.06em}
+.chip.m{font-weight:700}
+.bar span{background:var(--brand)}
+.thead.in-row{background:var(--brand);border-color:var(--brand)}
+.cell,.zone-head small,.panel li,.panel p,.rec p,.feedback li,.closing p,.trio button{font-size:1rem}
+.cell{font-size:.95rem}
+.legend,.panel .meta,.none{font-size:.9rem}
+.feedback li{border-left-color:var(--accent-2)}
+.feedback li.okfb{border-left-color:var(--ok)}
+@media (max-width:640px){body{font-size:17px;padding:16px 12px 40px}.card-shell{padding:16px}}
+
+.lead{margin:0 0 12px;max-width:66ch;color:var(--ink);font-size:1.05rem}
+.ex{margin:10px 0 18px;padding:0;list-style:none;display:grid;gap:8px;max-width:66ch}
+.ex li{padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:1rem}
+.rule{margin:0 0 20px;padding:14px 16px;border-radius:14px;background:var(--brand);color:#fff;font-family:var(--font-display);font-weight:700;font-size:1.02rem;line-height:1.4;max-width:none}
+.item{margin:0 0 18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.item h2{margin:0 0 10px;display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.15rem}
+.item h2 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;font-size:1rem}
+.field{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.field label{font-weight:700;font-size:.97rem}
+.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font:inherit;line-height:1.45;resize:vertical;min-height:76px;transition:border-color .2s,box-shadow .2s}
+.field textarea:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(100,158,255,.22)}
+.field ::placeholder{color:var(--muted);opacity:.75}
+details.exm{margin:0 0 20px;border:1px dashed var(--brand-2);border-radius:14px;background:var(--soft)}
+details.exm summary{padding:12px 16px;cursor:pointer;font-weight:700;list-style:none}
+details.exm summary::-webkit-details-marker{display:none}
+details.exm summary::after{content:"+";float:right;color:var(--muted)}
+details.exm[open] summary::after{content:"–"}
+.exm-b{padding:0 16px 14px}
+.exm-b p{margin:0 0 8px;font-size:1rem;max-width:66ch}
+.exm-b b{font-family:var(--font-display)}
+.what{margin:26px 0 0;padding:20px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.what h2{margin:0 0 8px;font-family:var(--font-display);font-size:1.2rem}
+.what p{margin:0 0 10px;max-width:66ch}
+.save{margin:14px 0 0;padding:20px 22px;border-radius:16px;background:rgba(0,56,101,.12);border:1px solid rgba(0,56,101,.4);font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1.45}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:700;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--brand-2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 10px 22px -12px var(--brand)}
+.btn.primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink)}
+.hint{margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+.toast{font-size:.92rem;color:var(--brand);font-weight:700}
+.copybox{margin-top:14px}
+.copybox label{display:block;margin-bottom:6px;font-weight:700;font-size:.95rem}
+.copybox textarea{width:100%;min-height:170px;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;line-height:1.45}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="hdr"><p class="eyebrow">Bloque IV. ¿Cómo enseño? ¿Cómo aprenden?</p><h1>Tres cosas que sabes y nadie te enseñó</h1><p class="kicker">Actividad de apertura · Reflexión</p><p class="sub">Antes de preguntarnos cómo aprenden tus alumnos, vamos a mirar cómo aprendes tú.</p></header>
+<section class="card-shell">
+<p class="lead">Escribe tres cosas que sepas hacer, sientas o creas, y que nunca fueron objeto de una clase. No hace falta que sean importantes, ni que tengan que ver con tu disciplina, ni que te dejen en buen lugar. Sirve cualquier cosa que forme parte de ti y que no te enseñara nadie de manera deliberada. Por ejemplo:</p>
+<ul class="ex">
+<li>Sé calcular a ojo cuánto voy a tardar en llegar a un sitio.</li>
+<li>Me pone nervioso hablar por teléfono.</li>
+<li>Sé, nada más leerlo, cuándo un trabajo no lo ha escrito el alumno que lo firma.</li>
+<li>No soporto los aguacates.</li>
+<li>Cuando algo se me da mal, lo dejo para el final.</li>
+</ul>
+<p class="rule">Para cada una de las tres, añade una sola frase: ¿cómo llegaste a saberlo?</p>
+<p class="lead">No busques la respuesta correcta. Todavía no la hay, y esa es justamente la gracia. Escribe lo que recuerdes, aunque sea poco y aunque no sea del todo fiable: dónde estabas, qué ocurrió, cuántas veces, quién había delante.</p>
+
+<details class="exm"><summary>Ver un ejemplo</summary><div class="exm-b">
+<p><b>Lo que sé:</b> me pone nervioso hablar por teléfono.</p>
+<p><b>Cómo llegué a saberlo:</b> no lo recuerdo con precisión. De joven tuve que hacer varias llamadas incómodas y todas acabaron mal. Después empecé a posponerlas, y cada vez que las posponía me quedaba tranquilo.</p>
+<p>Ese nivel de concreción es suficiente. No se trata de explicar el aprendizaje, se trata de recordarlo.</p>
+</div></details>
+
+<div id="items"></div>
+
+<div class="what">
+<h2>Qué hacer</h2>
+<p>Publica tus tres cosas en el foro y lee las de al menos dos compañeros. No hace falta que las comentes ni que las interpretes. Con leerlas basta. Verás enseguida que no todos aprendemos igual, ni siquiera las mismas cosas.</p>
+<div class="acts"><button class="btn primary" type="button" id="copy" disabled>Copiar mis tres cosas para el foro</button><span class="toast" id="toast" role="status"></span></div>
+<p class="hint" id="hint">Escribe las tres cosas para poder copiarlas.</p>
+<div class="copybox" id="copybox" hidden><label for="copyarea">Selecciona y copia el texto</label><textarea id="copyarea" readonly></textarea></div>
+</div>
+
+<p class="save">Y ahora, guarda tu lista. La vas a necesitar al terminar cada uno de los apartados de este bloque. En cada uno volveremos a ella con una pregunta distinta, y al final del bloque la mirarás por última vez. Para entonces habrás descubierto algo sobre ella que ahora mismo no puedes ver.</p>
+</section>
+</main>
+<script>
+(function(){
+  var KEY="bloque4-tres-cosas";
+  var S={k:["","",""],h:["","",""]};
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||"null"); if(sv&&Array.isArray(sv.k)&&Array.isArray(sv.h)){for(var i=0;i<3;i++){S.k[i]=typeof sv.k[i]==="string"?sv.k[i]:"";S.h[i]=typeof sv.h[i]==="string"?sv.h[i]:"";}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  var $=function(id){return document.getElementById(id)};
+  var box=$("items"),h="";
+  for(var i=0;i<3;i++){
+    h+='<div class="item"><h2><span class="n">'+(i+1)+'</span>Entrada '+(i+1)+'</h2>'+
+    '<div class="field"><label for="k'+i+'">Lo que sé, siento o creo</label><textarea id="k'+i+'" rows="2" maxlength="300" placeholder="Algo que forma parte de ti y que nadie te enseñó de manera deliberada"></textarea></div>'+
+    '<div class="field"><label for="h'+i+'">¿Cómo llegaste a saberlo?</label><textarea id="h'+i+'" rows="3" maxlength="500" placeholder="Una sola frase: dónde estabas, qué ocurrió, cuántas veces, quién había delante"></textarea></div></div>';
+  }
+  box.innerHTML=h;
+  function ready(){return S.k.every(function(x){return x.trim()});}
+  function sync(){
+    var ok=ready(), miss=S.h.some(function(x){return !x.trim()});
+    $("copy").disabled=!ok;
+    $("hint").textContent=!ok?"Escribe las tres cosas para poder copiarlas.":(miss?"Te falta alguna frase de «cómo llegaste a saberlo». Puedes copiar igualmente, pero conviene completarla.":"Lista completa. Pégala en el foro y guarda una copia para los próximos apartados.");
+  }
+  for(var j=0;j<3;j++)(function(j){
+    var a=$("k"+j),b=$("h"+j); a.value=S.k[j]; b.value=S.h[j];
+    a.addEventListener("input",function(){S.k[j]=a.value;save();sync();});
+    b.addEventListener("input",function(){S.h[j]=b.value;save();sync();});
+  })(j);
+  $("copy").addEventListener("click",function(){
+    var t="TRES COSAS QUE SÉ Y NADIE ME ENSEÑÓ\n\n"+S.k.map(function(k,i){return (i+1)+". "+k.trim()+"\n   Cómo llegué a saberlo: "+(S.h[i].trim()||"(sin completar)");}).join("\n\n");
+    var toast=$("toast");
+    function fb(){var bx=$("copybox"),ta=$("copyarea");bx.hidden=false;ta.value=t;ta.focus();ta.select();toast.textContent="";}
+    try{navigator.clipboard.writeText(t).then(function(){toast.textContent="Copiado";},fb);}catch(e){fb();}
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
